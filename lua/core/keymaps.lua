@@ -19,6 +19,30 @@ keymap.set("n", "<leader>sh", "<C-w>s") -- 垂直新增窗口
 keymap.set("n", "<C-L>", ":bnext<CR>")
 keymap.set("n", "<C-H>", ":bprevious<CR>")
 
+-- 关闭buffer（保留窗口布局；最后一个buffer则关窗口，不留 [No Name]）
+keymap.set("n", "<leader>bd", function()
+  local cur = vim.api.nvim_get_current_buf()
+
+  if vim.bo[cur].modified then
+    vim.notify("当前 buffer 有未保存修改，已取消关闭", vim.log.levels.WARN)
+    return
+  end
+
+  local others = {}
+  for _, b in ipairs(vim.api.nvim_list_bufs()) do
+    if b ~= cur and vim.bo[b].buflisted and vim.bo[b].buftype == "" then
+      table.insert(others, b)
+    end
+  end
+
+  if #others > 0 then
+    vim.api.nvim_win_set_buf(0, others[#others]) -- 先切到别的文件
+    vim.cmd("bdelete " .. cur)
+  else
+    vim.cmd("quit") -- 最后一个文件：关窗口；最后一个窗口则退出 nvim
+  end
+end, { desc = "关闭 buffer（最后一个则关窗口）" })
+
 -- ---------- 插件 ----------
 -- nvim-tree
 keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>")
