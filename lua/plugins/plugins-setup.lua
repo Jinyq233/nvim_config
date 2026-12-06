@@ -13,11 +13,13 @@ vim.opt.rtp:prepend(lazypath)
 
 
 local plugins = {
-  "folke/tokyonight.nvim",
   {
-    "catppuccin/nvim", 
-    name = "catppuccin", 
-    priority = 1000 
+    "navarasu/onedark.nvim",
+    priority = 1000,
+  },
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
   },
   {
     "nvim-tree/nvim-web-devicons",
@@ -76,10 +78,10 @@ local plugins = {
 
   {
     'nvim-telescope/telescope.nvim', tag = '0.1.8',
-    dependencies = { 'nvim-lua/plenary.nvim',
-    "nvim-tree/nvim-web-devicons",
-    'nvim-lua/plenary.nvim',
-   },
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+      "nvim-tree/nvim-web-devicons",
+    },
   },
   {
       "akinsho/toggleterm.nvim",

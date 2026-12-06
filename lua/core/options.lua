@@ -38,8 +38,6 @@ opt.smartcase = true
 -- 外观
 opt.termguicolors = true
 opt.signcolumn = "yes"
-vim.cmd[[colorscheme tokyonight-moon]]
--- vim.cmd.colorscheme "catppuccin"
 vim.diagnostic.config({
   signs = false,
   virtual_text = false,

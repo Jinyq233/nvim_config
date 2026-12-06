@@ -17,4 +17,4 @@ require("plugins/bufferline")         -- Buffer 标签栏
 require("plugins/telescope")          -- 模糊搜索
 require("plugins/gitsigns")           -- Git 标记
 require("plugins/which-key")          -- 快捷键提示
-require("plugins/colorscheme")        -- Tokyo Night 主题
+require("plugins/colorscheme")        -- 主题配置
